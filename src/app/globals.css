@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply min-h-screen bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-50;
+    background-image:
+      radial-gradient(1200px 600px at 10% 0%, rgba(245, 158, 11, 0.12), transparent 60%),
+      radial-gradient(900px 500px at 90% 20%, rgba(59, 130, 246, 0.10), transparent 55%),
+      radial-gradient(1000px 500px at 40% 120%, rgba(16, 185, 129, 0.08), transparent 55%);
+  }
+  ::selection {
+    @apply bg-amber-200 text-zinc-900 dark:bg-amber-500/40 dark:text-zinc-50;
+  }
+
+  a {
+    @apply outline-none;
+  }
+
+  :focus-visible {
+    @apply rounded-lg ring-2 ring-amber-500/40 ring-offset-2 ring-offset-zinc-50 dark:ring-amber-500/35 dark:ring-offset-zinc-950;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.35);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.5);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+
+  .glass {
+    @apply bg-white/80 backdrop-blur dark:bg-zinc-950/70;
+  }
+
+  .card {
+    @apply rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950;
+  }
+
+  .muted {
+    @apply text-zinc-600 dark:text-zinc-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center rounded-xl px-4 text-sm font-medium shadow-sm transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-amber-500 text-black hover:bg-amber-400;
+  }
+  .btn-ghost {
+    @apply border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:hover:bg-zinc-900;
+  }
+
+  .input {
+    @apply h-11 w-full rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-500 focus:border-amber-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-400;
+  }
+}
